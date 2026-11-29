@@ -1,0 +1,61 @@
+/* Browsing surfaces use local variables, preserving native typography and sizing. */
+html.sakura-tea-browsing:not(.transparentDocument) {
+    --st-app-canvas: #19141c;
+    --st-app-panel: #2b222e;
+    --st-app-raised: #392c3a;
+    --st-app-ink: #f8eff4;
+    --st-app-muted: #d2c0cb;
+    --st-app-edge: #715967;
+    --st-app-accent: #ffc0d5;
+    --st-app-selection: #523343;
+}
+html.sakura-tea-browsing.sakura-tea-dark {
+    --st-app-canvas: #100e14;
+    --st-app-panel: #201d23;
+    --st-app-raised: #302c33;
+    --st-app-edge: #615963;
+    --st-app-selection: #3c353e;
+}
+
+/* Avoid painting under the transparent playback OSD or over a detail backdrop. */
+html.sakura-tea-browsing:not(.transparentDocument) :is(.libraryPage,.page,.mainAnimatedPage):not(:is(#indexPage,.homePage,#itemDetailPage,.videoOsdPage)) {
+    background-color: var(--st-app-canvas);
+    color: var(--st-app-ink);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.mainDrawer,.dialog,.actionSheet,.MuiDialog-paper,.MuiMenu-paper,.MuiDrawer-paper) {
+    background-color: var(--st-app-panel);
+    color: var(--st-app-ink);
+    border-color: var(--st-app-edge);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.skinHeader,header.MuiAppBar-root):not(.semiTransparent):not(.noHeaderRight) {
+    border-color: var(--st-app-edge);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.navMenuOption-selected,.listItem-selected,.MuiMenuItem-root.Mui-selected,.emby-tab-button-active) {
+    color: var(--st-app-accent);
+    background-color: var(--st-app-selection);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.libraryPage,.mainDrawer,.dialog,.dashboardDocument,.page) :is(.secondaryText,.fieldDescription,.cardText-secondary,.listItemBodyText-secondary) {
+    color: var(--st-app-muted);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.emby-input,.emby-textarea,.emby-select) {
+    color: var(--st-app-ink);
+    background-color: var(--st-app-panel);
+    border-color: var(--st-app-edge);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.emby-input,.emby-textarea,.emby-select):focus {
+    border-color: var(--st-app-accent);
+}
+html.sakura-tea-browsing:not(.transparentDocument) :is(.libraryPage,.dialog,.mainDrawer,.dashboardDocument,.mainAnimatedPage) :is(a,button,input,select,textarea,[tabindex]):focus-visible {
+    outline: 2px solid var(--st-app-accent);
+    outline-offset: -2px;
+}
+@media (hover:hover) {
+    html.sakura-tea-browsing:not(.transparentDocument) :is(.actionSheetMenuItem,.navMenuOption,.listItem-button,.MuiMenuItem-root):hover {
+        background-color: var(--st-app-raised);
+        color: var(--st-app-ink);
+    }
+}
+@media (forced-colors:active) {
+    html.sakura-tea-browsing:not(.transparentDocument) { --st-app-accent: Highlight; }
+}
+

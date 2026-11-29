@@ -59,6 +59,7 @@
 
     function setHomeClass() {
         ROOT.classList.add('sakura-tea-runtime');
+        ROOT.classList.toggle('sakura-tea-browsing', !/^#\/(?:video|player|playback|livetvplayer)(?:[/?]|$)/i.test(window.location.hash));
         ROOT.classList.toggle('sakura-tea-header-home', isHomeRoute() && Boolean(STATE.config && STATE.config.HeaderEnabled !== false));
         ROOT.classList.toggle('sakura-tea-home', isHomeRoute() && Boolean(STATE.config && STATE.config.ThemeEnabled));
     }
@@ -79,6 +80,7 @@
 
     function applyVisualSettings(config) {
         const styles = {
+            'sakura-tea-app.css': config.ThemeEnabled,
             'sakura-tea-theme.css': config.ThemeEnabled || config.HeaderEnabled !== false,
             'sakura-tea-hero.css': config.HeroEnabled,
             'sakura-tea-petals.css': config.PetalsEnabled
@@ -665,5 +667,6 @@
         subtree: true
     });
 })();
+
 
 

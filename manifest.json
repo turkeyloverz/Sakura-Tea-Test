@@ -4,9 +4,18 @@
     "guid": "3ae3992a-a901-4154-8aa3-a851998fd04c",
     "owner": "turkeyloverz",
     "category": "General",
-    "overview": "Experimental Jellyfin episode browser",
+    "overview": "Experimental Sakura Tea theme for Jellyfin Web",
     "description": "Full Sakura Tea test theme, configurable hero sources, library card metadata and responsive episode browsing below native details.",
     "versions": [
+      {
+        "dependencies": [],
+        "targetAbi": "12.0.0.0",
+        "timestamp": "2026-11-29T21:34:56.5337884Z",
+        "checksum": "FDAC03BC538AC6F67BA5927D9BD8E319",
+        "sourceUrl": "https://raw.githubusercontent.com/turkeyloverz/Sakura-Tea-Test/main/builds/SakuraTeaTest-0.2.1.0.zip",
+        "version": "0.2.1.0",
+        "changelog": "Extend Sakura colors, controls and keyboard focus to browsing pages, drawers, menus, forms and dialogs. Respect personal dark mode and playback."
+      },
       {
         "checksum": "EE51CE7F90EC28894599279181417C39",
         "dependencies": [],

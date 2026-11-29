@@ -13,6 +13,7 @@ public static class FrontendAssets
 
     public static IReadOnlyList<Asset> Ordered { get; } =
     [
+        new("sakura-tea-app.css", "Theme", Feature.Theme),
         new("sakura-tea-theme.css", "Theme", Feature.Theme),
         new("sakura-tea-hero.css", "Hero", Feature.Hero),
         new("sakura-tea-petals.css", "Petals", Feature.Petals),
@@ -33,5 +34,6 @@ public static class FrontendAssets
         Ordered.Append(new Asset("sakura-tea-logo-flower.png", "Brand"))
             .ToDictionary(asset => asset.FileName, StringComparer.Ordinal);
 }
+
 
 

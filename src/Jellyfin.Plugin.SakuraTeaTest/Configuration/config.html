@@ -1095,6 +1095,7 @@
    return ApiClient.updatePluginConfiguration(pluginId,c);
   }).then(function(result){
    savedValues=snapshot();Dashboard.processPluginConfigurationUpdateResult(result);
+   var appStyle=document.querySelector('link[data-sakura-tea-asset="sakura-tea-app.css"]'); if(appStyle) appStyle.disabled=!q('ThemeEnabled').checked;
    window.dispatchEvent(new CustomEvent('sakura-tea:settings-changed'));
    refreshSaveState('Saved · your Home screen will use these settings');
   }).catch(function(error){
@@ -1109,5 +1110,6 @@
 </div>
 </body>
 </html>
+
 
 
