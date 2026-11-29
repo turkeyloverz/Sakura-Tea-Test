@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Sakura Tea Test",
+    "guid": "3ae3992a-a901-4154-8aa3-a851998fd04c",
+    "owner": "turkeyloverz",
+    "category": "General",
+    "overview": "Experimental Jellyfin episode browser",
+    "description": "Browse a season, search episodes and switch between list and grid.",
+    "versions": [
+      {
+        "timestamp": "2026-11-29T19:45:23.7417653Z",
+        "sourceUrl": "https://raw.githubusercontent.com/turkeyloverz/Sakura-Tea-Test/main/builds/SakuraTeaTest-0.1.0.0.zip",
+        "version": "0.1.0.0",
+        "checksum": "6284C553C2E1DB3548AD18140B131043",
+        "targetAbi": "12.0.0.0",
+        "dependencies": [],
+        "changelog": "First standalone episode-browser preview."
+      }
+    ]
+  }
+]
