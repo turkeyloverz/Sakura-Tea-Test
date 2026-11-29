@@ -20,6 +20,7 @@
             const fragment = document.createDocumentFragment();
             for (const ep of matches) {
                 const link = document.createElement('a');
+                link.dataset.episodeId = ep.Id;
                 link.href = '#/details?' + new URLSearchParams({id:ep.Id, serverId:client.serverId()});
                 link.textContent = [ep.IndexNumber, ep.Name].filter(v => v != null).join(' · ');
                 fragment.appendChild(link);
@@ -80,4 +81,5 @@
     document.addEventListener('viewshow', schedule);
     schedule();
 })();
+
 

@@ -8,6 +8,15 @@
     "description": "Full Sakura Tea test theme, configurable hero sources, library card metadata and responsive episode browsing below native details.",
     "versions": [
       {
+        "version": "0.2.2.0",
+        "sourceUrl": "https://raw.githubusercontent.com/turkeyloverz/Sakura-Tea-Test/main/builds/SakuraTeaTest-0.2.2.0.zip",
+        "targetAbi": "12.0.0.0",
+        "checksum": "BE3550C451F66A086AF2FC405445EE2B",
+        "dependencies": [],
+        "changelog": "Personal one-click Hide 18+ filter for browsing cards, episode links and hero slides. Uses Jellyfin custom and official ratings, with episode and season fallback.",
+        "timestamp": "2026-11-29T21:42:36.1486943Z"
+      },
+      {
         "dependencies": [],
         "targetAbi": "12.0.0.0",
         "timestamp": "2026-11-29T21:34:56.5337884Z",

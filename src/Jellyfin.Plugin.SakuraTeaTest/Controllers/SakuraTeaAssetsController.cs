@@ -13,23 +13,25 @@ public sealed class SakuraTeaAssetsController : ControllerBase
     [Authorize]
     [HttpGet("HomeArtwork")]
     public ActionResult GetHomeArtwork([FromQuery] string ids, [FromServices] ILibraryManager library,
-        [FromServices] IUserManager users)
+        [FromServices] IUserManager users, [FromServices] MediaBrowser.Model.Globalization.ILocalizationManager localization)
     {
         Response.Headers.CacheControl = "no-store";
         if (!Guid.TryParse(User.FindFirst("Jellyfin-UserId")?.Value, out var userId)
             || users.GetUserById(userId) is not { } user) return Unauthorized();
         var requested = ids.Split(',');
         if (requested.Length > 64) return BadRequest();
-        var restricted = new List<string>(); var allowed = new List<string>();
+        var restricted = new List<string>(); var allowed = new List<string>(); var adult = new List<string>();
         foreach (var value in requested.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             if (!Guid.TryParse(value, out var id)) continue;
             var item = library.GetItemById<BaseItem>(id, user);
-            if (item is not null && item is not CollectionFolder && item.IsVisible(user) && HomeArtwork.IsRestricted(library, item))
+            if (item is null || !item.IsVisible(user)) continue;
+            if (AgeRating.IsAdult(item, localization)) adult.Add(value);
+            if (item is not CollectionFolder && HomeArtwork.IsRestricted(library, item))
                 restricted.Add(value);
-            else if (item is not null && item.IsVisible(user)) allowed.Add(value);
+            else allowed.Add(value);
         }
-        return Ok(new { restricted, allowed });
+        return Ok(new { restricted, allowed, adult });
     }
 
     // Visual settings are readable by signed-in viewers, not just administrators.
@@ -55,4 +57,5 @@ public sealed class SakuraTeaAssetsController : ControllerBase
         return File(stream, asset.ContentType);
     }
 }
+
 
