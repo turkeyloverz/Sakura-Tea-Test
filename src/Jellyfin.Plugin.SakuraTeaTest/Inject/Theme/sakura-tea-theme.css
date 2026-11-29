@@ -1,0 +1,306 @@
+:root {
+    --sakura-tea-pink: #ff9fbd;
+    --sakura-tea-pink-deep: #f38eae;
+    --sakura-tea-pink-light: #ffd6e3;
+    --sakura-tea-lavender: #c8b6ff;
+    --sakura-tea-cream: #fff8f2;
+    --sakura-tea-home-veil: rgba(10, 7, 15, .24);
+    --sakura-tea-wallpaper: url("https://cdn.jsdelivr.net/gh/turkeyloverz/jellyfin-theme@580929b18f03c982b41ed9d2a215b54c4bf02e62/2069136.jpg");
+    --sakura-tea-logo: url("https://raw.githubusercontent.com/turkeyloverz/jellyfin-theme/main/pngwing.com.png");
+}
+
+html.sakura-tea-runtime {
+    --sakura-tea-gutter: clamp(28px, 6vw, 96px);
+}
+
+html.sakura-tea-runtime.sakura-tea-home body {
+    background: #100e14 !important;
+}
+
+/* Reserve no native header space on Home: the hero starts at y=0. */
+html.sakura-tea-runtime.sakura-tea-home body.withSectionTabs #indexPage.homePage.libraryPage,
+html.sakura-tea-runtime.sakura-tea-home body #indexPage.homePage.libraryPage,
+html.sakura-tea-runtime.sakura-tea-home body #indexPage.pageWithAbsoluteTabs,
+html.sakura-tea-runtime.sakura-tea-home body #indexPage.libraryPage,
+html.sakura-tea-runtime.sakura-tea-home #indexPage #homeTab,
+html.sakura-tea-runtime.sakura-tea-home #indexPage #homeTab.is-active {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    top: 0 !important;
+}
+
+/* Put the wallpaper on Home itself, above Jellyfin's opaque page layers. */
+html.sakura-tea-runtime.sakura-tea-home:not(.sakura-tea-dark) :is(body, .backgroundContainer, #indexPage, .homePage) {
+    background: linear-gradient(rgba(12, 9, 18, .20), rgba(15, 10, 22, .40)),
+        var(--sakura-tea-wallpaper) center / cover fixed !important;
+}
+
+html.sakura-tea-runtime.sakura-tea-home #indexPage #homeTab {
+    background: transparent !important;
+}
+
+html.sakura-tea-runtime.sakura-tea-home #sakuraTeaHero {
+    margin-top: calc(-1 * var(--sakura-tea-hero-offset, 0px)) !important;
+}
+
+/* Keep Jellyfin's native controls alive for proxy clicks, but remove their visual bar. */
+html.sakura-tea-runtime.sakura-tea-header-home :is(.skinHeader, header.MuiAppBar-root) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    z-index: 1090 !important;
+}
+
+/* Sakura Tea owns the visible Home header from this point on. */
+#sakuraTeaFloatingHeader {
+    --sakura-tea-header-height: 44px;
+    --sakura-tea-button-size: 34px;
+    --sakura-tea-icon-size: 17px;
+    --sakura-tea-avatar-size: 30px;
+    --sakura-tea-header-gap: 7px;
+    --sakura-tea-header-alpha: .68;
+    --sakura-tea-header-alpha-soft: .46;
+    --sakura-tea-action-alpha: .52;
+    --sakura-tea-action-alpha-soft: .34;
+    position: fixed;
+    z-index: 1200;
+    top: 12px;
+    left: clamp(18px, 2.7vw, 44px);
+    right: clamp(18px, 2.7vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    pointer-events: none;
+}
+
+#sakuraTeaFloatingHeader[data-position="Center"] {
+    justify-content: center;
+}
+
+#sakuraTeaFloatingHeader[data-position="Right"] {
+    justify-content: flex-end;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderPill {
+    pointer-events: auto;
+    min-width: 0;
+    min-height: var(--sakura-tea-header-height);
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--sakura-tea-header-gap);
+    padding: 4px 7px;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 224, 236, var(--sakura-tea-header-alpha)),
+            rgba(255, 174, 204, var(--sakura-tea-header-alpha-soft))
+        ),
+        rgba(73, 40, 62, .28);
+    border: 1px solid rgba(255, 236, 244, .36);
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.30),
+        0 11px 30px rgba(8, 4, 12, .25);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(145%);
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderFlower {
+    flex: 0 0 calc(var(--sakura-tea-button-size) + 8px);
+    width: calc(var(--sakura-tea-button-size) + 8px);
+    height: calc(var(--sakura-tea-button-size) + 8px);
+    margin: -2px 1px;
+    background: var(--sakura-tea-logo) center / contain no-repeat;
+    filter: drop-shadow(0 3px 8px rgba(73, 24, 48, .28));
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderSpacer {
+    flex: 0 0 var(--sakura-tea-button-size);
+    width: var(--sakura-tea-button-size);
+    height: 1px;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderSeparator {
+    flex: 0 0 1px;
+    width: 1px;
+    height: calc(var(--sakura-tea-button-size) * .66);
+    background: rgba(255,255,255,.30);
+    margin: 0 2px;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton {
+    position: relative;
+    flex: 0 0 auto;
+    height: var(--sakura-tea-button-size);
+    min-width: var(--sakura-tea-button-size);
+    margin: 0;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: rgba(255, 250, 252, .92);
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 510;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton:hover {
+    color: #fff;
+    background: rgba(255, 239, 245, .22);
+    transform: translateY(-1px);
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton.is-active {
+    color: #fff;
+    background:
+        linear-gradient(180deg, rgba(255, 191, 214, .72), rgba(240, 140, 176, .56));
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.30),
+        0 4px 13px rgba(86, 31, 58, .16);
+    font-weight: 650;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton.icon-only {
+    padding: 0;
+    width: var(--sakura-tea-button-size);
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton :is(svg, img, .material-icons, .MuiSvgIcon-root) {
+    flex: 0 0 auto;
+    width: var(--sakura-tea-icon-size) !important;
+    height: var(--sakura-tea-icon-size) !important;
+    max-width: var(--sakura-tea-icon-size) !important;
+    max-height: var(--sakura-tea-icon-size) !important;
+    font-size: var(--sakura-tea-icon-size) !important;
+    line-height: var(--sakura-tea-icon-size) !important;
+    object-fit: contain;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton img {
+    border-radius: 50%;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderFallbackIcon {
+    display: inline-grid;
+    place-items: center;
+    width: var(--sakura-tea-icon-size);
+    height: var(--sakura-tea-icon-size);
+    font-size: var(--sakura-tea-icon-size);
+    line-height: 1;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton.has-avatar {
+    width: var(--sakura-tea-avatar-size);
+    min-width: var(--sakura-tea-avatar-size);
+    height: var(--sakura-tea-avatar-size);
+    padding: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: none;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton.has-avatar:hover,
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton.has-avatar.is-active {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaHeaderButton.has-avatar > :is(img, .sakuraTeaAvatarFallback) {
+    width: var(--sakura-tea-avatar-size) !important;
+    height: var(--sakura-tea-avatar-size) !important;
+    min-width: var(--sakura-tea-avatar-size) !important;
+    min-height: var(--sakura-tea-avatar-size) !important;
+    max-width: var(--sakura-tea-avatar-size) !important;
+    max-height: var(--sakura-tea-avatar-size) !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaAvatarFallback {
+    display: grid;
+    place-items: center;
+}
+
+#sakuraTeaFloatingHeader .sakuraTeaActionPill {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 224, 236, var(--sakura-tea-action-alpha)),
+            rgba(255, 174, 204, var(--sakura-tea-action-alpha-soft))
+        ),
+        rgba(42, 28, 39, .26);
+}
+
+html.sakura-tea-runtime.sakura-tea-home #indexPage #homeTab.is-active > .sections {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+}
+
+/* Paint the entire scrollable shelf area, including content below the page box. */
+html.sakura-tea-runtime.sakura-tea-home:not(.sakura-tea-dark) :is(#indexPage, .homePage) :is(.sections, .homeSectionsContainer) {
+    background: linear-gradient(rgba(12,9,18,.2), rgba(15,10,22,.4)),
+        var(--sakura-tea-wallpaper) center / cover fixed !important;
+}
+
+html.sakura-tea-runtime.sakura-tea-home #indexPage #homeTab.is-active > .sections > * {
+    position: relative;
+    z-index: 2;
+}
+
+html.sakura-tea-runtime.sakura-tea-home #indexPage .cardBox {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+html.sakura-tea-runtime.sakura-tea-home #indexPage .card {
+    transition: transform .22s ease, filter .22s ease;
+}
+
+html.sakura-tea-runtime.sakura-tea-home #indexPage .card:hover {
+    transform: translateY(-3px) scale(1.015);
+}
+
+@media (max-width: 860px) {
+    #sakuraTeaFloatingHeader {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+    }
+
+    #sakuraTeaFloatingHeader .sakuraTeaHeaderPill {
+        max-width: calc(100vw - 24px);
+    }
+
+    #sakuraTeaFloatingHeader .sakuraTeaHeaderButton {
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
+    #sakuraTeaFloatingHeader .sakuraTeaHeaderFlower {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+}

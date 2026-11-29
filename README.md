@@ -1,15 +1,11 @@
 # Sakura Tea Test
 
-An independent Jellyfin 12 test plugin for browsing episodes. It works with the stable Sakura Tea theme or on its own. Install File Transformation for Jellyfin Web injection.
+Version 0.2.0.0 is a standalone test edition of the Sakura Tea theme for Jellyfin 12. Disable stable Sakura Tea while testing this full edition, since both customize the same Home page. Each edition has its own plugin identity and settings. Keep File Transformation enabled.
 
-In Dashboard → Plugins → Repositories, add the repository URL:
+Add this repository under Dashboard → Plugins → Repositories:
 
     https://raw.githubusercontent.com/turkeyloverz/Sakura-Tea-Test/main/manifest.json
 
-Install Sakura Tea Test from the catalogue and restart Jellyfin. Open a series, season or episode to choose a season, search episode names or numbers, reverse the order, or switch layouts. Select an episode to open its native details. To remove the experiment, uninstall Sakura Tea Test and restart.
+Update Sakura Tea Test, restart Jellyfin, and reload Jellyfin Web. Configure the test edition from its own dashboard page. The original Anime hero is the default. Additional hero sources and ordering are available in Overview. Open a series and scroll past its primary details to find Browse episodes. The catalogue retains the earlier episode-only package for rollback.
 
-Build with the .NET 10 SDK:
-
-    dotnet build src/Jellyfin.Plugin.SakuraTeaTest/Jellyfin.Plugin.SakuraTeaTest.csproj -c Release
-
-The packaged preview is in builds/. Its plugin ID, assembly and API routes are specific to Sakura Tea Test.
+Build with the .NET 10 SDK using the project under src. The layout smoke test in tests/layout.cjs uses Playwright Core and a Chromium browser.

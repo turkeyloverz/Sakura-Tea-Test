@@ -1,8 +1,0 @@
-.sakuraEpisodeBrowser {margin:1.5rem 5vw;color:inherit}
-.sakuraEpisodeBrowser .episodeTools,.sakuraEpisodeBrowser .episodeResults {display:flex;gap:.6rem;flex-wrap:wrap}
-.sakuraEpisodeBrowser :is(input,select,button,a) {padding:.6rem .85rem;border:1px solid #745764;border-radius:.6rem;background:#2b222a;color:#fff}
-.sakuraEpisodeBrowser .episodeResults {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
-.sakuraEpisodeBrowser .asList {grid-template-columns:1fr}
-.sakuraEpisodeBrowser a {text-decoration:none}
-.sakuraEpisodeBrowser :focus-visible {outline:2px solid #ffb9cf}
-

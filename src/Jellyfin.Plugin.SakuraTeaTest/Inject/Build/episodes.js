@@ -42,7 +42,8 @@
         season.onchange = loadSeason; search.oninput = draw;
         sort.onclick = () => { descending = !descending; sort.setAttribute('aria-pressed', String(descending)); draw(); };
         layout.onclick = () => { list = !list; results.classList.toggle('asList', list); layout.textContent = list ? 'Grid view' : 'List view'; };
-        wrapper.before(panel);
+        const secondary = wrapper.querySelector('.detailPageSecondaryContainer');
+        (secondary || wrapper).appendChild(panel);
         get('Shows/' + seriesId + '/Seasons', {}).then(response => {
             if (!panel.isConnected) return;
             for (const s of response.Items || []) season.add(new Option(s.Name, s.Id));
@@ -50,7 +51,7 @@
             const selected = item.Type === 'Season' ? item.Id : item.SeasonId;
             if ([...season.options].some(o => o.value === selected)) season.value = selected;
             loadSeason();
-        }).catch(() => panel.remove());
+        }).catch(() => { status.textContent = 'Could not load seasons.'; });
         return panel;
     };
     let key = '', host = null, panel = null, timer = 0, revision = 0;
@@ -79,3 +80,4 @@
     document.addEventListener('viewshow', schedule);
     schedule();
 })();
+

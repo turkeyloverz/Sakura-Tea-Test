@@ -14,9 +14,9 @@ public sealed class StartupService : IScheduledTask
 
     public StartupService(ILogger<StartupService> logger) => _logger = logger;
 
-    public string Name => "Sakura Tea Test Startup";
+    public string Name => "Sakura Tea Startup";
     public string Key => "Jellyfin.Plugin.SakuraTeaTest.Startup";
-    public string Description => "Registers Sakura Tea Test frontend assets with Jellyfin Web.";
+    public string Description => "Registers Sakura Tea frontend assets with Jellyfin Web.";
     public string Category => "Startup Services";
 
     public Task ExecuteAsync(IProgress<double> progress, CancellationToken cancellationToken)
@@ -30,7 +30,7 @@ public sealed class StartupService : IScheduledTask
 
             if (ft is null)
             {
-                _logger.LogWarning("Sakura Tea Test requires File Transformation to inject frontend assets.");
+                _logger.LogWarning("Sakura Tea requires File Transformation to inject frontend assets.");
                 return Task.CompletedTask;
             }
 
@@ -44,7 +44,7 @@ public sealed class StartupService : IScheduledTask
 
             if (register is null || register.ReturnType != typeof(void))
             {
-                _logger.LogWarning("Sakura Tea Test could not find the supported File Transformation registration contract.");
+                _logger.LogWarning("Sakura Tea could not find the supported File Transformation registration contract.");
                 return Task.CompletedTask;
             }
 
@@ -58,11 +58,11 @@ public sealed class StartupService : IScheduledTask
             };
 
             register.Invoke(null, [registration]);
-            _logger.LogInformation("Sakura Tea Test registered its Jellyfin Web transformation.");
+            _logger.LogInformation("Sakura Tea registered its Jellyfin Web transformation.");
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            _logger.LogWarning(ex, "Sakura Tea Test could not register with File Transformation.");
+            _logger.LogWarning(ex, "Sakura Tea could not register with File Transformation.");
         }
 
         return Task.CompletedTask;
@@ -73,4 +73,3 @@ public sealed class StartupService : IScheduledTask
         yield return new TaskTriggerInfo { Type = TaskTriggerInfoType.StartupTrigger };
     }
 }
-
