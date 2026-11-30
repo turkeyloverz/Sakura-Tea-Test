@@ -1,6 +1,6 @@
 # Sakura Tea Test
 
-Version 0.2.2.0 is a standalone test edition of the Sakura Tea theme for Jellyfin 12. Disable stable Sakura Tea while testing this full edition, since both customize the same Home page. Each edition has its own plugin identity and settings. Keep File Transformation enabled.
+Version 0.2.2.1 is a standalone test edition of the Sakura Tea theme for Jellyfin 12. Disable stable Sakura Tea while testing this full edition, since both customize the same Home page. Each edition has its own plugin identity and settings. Keep File Transformation enabled.
 
 Add this repository under Dashboard → Plugins → Repositories:
 
@@ -11,6 +11,7 @@ Update Sakura Tea Test, restart Jellyfin, and reload Jellyfin Web. Configure the
 Build with the .NET 10 SDK using the project under src. The layout smoke test in tests/layout.cjs uses Playwright Core and a Chromium browser.
 
 
-## Age ratings
+## Hide Not Safe library
 
-Click **Hide 18+** in the lower-right corner while browsing. It starts off and is remembered per server and account in the current browser. When on, adult-rated cards, episode browser links and hero slides are excluded. Library covers remain visible. Assign a custom or official rating through Jellyfin's metadata editor. A custom rating takes precedence, and an unrated episode or season inherits the nearest rated season or series. Unrated titles with no rated ancestor remain visible. This is a web browsing preference. For enforced access restrictions, use Jellyfin parental controls.
+Click **18+** (glowing when enabled) while browsing to hide the library tile, its browsing cards, and its episode-browser links. Membership in the library determines visibility, including for titles with empty ratings. Click again to restore the library tile and the normal thumbnail treatment. The switch remembers the preference separately for each Jellyfin server and viewer in this browser and adopts the previous Hide 18+ preference on upgrade. For enforced access restrictions use Jellyfin library permissions.
+

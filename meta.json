@@ -1,13 +1,13 @@
 {
   "name": "Sakura Tea Test",
   "guid": "3ae3992a-a901-4154-8aa3-a851998fd04c",
-  "version": "0.2.2.0",
+  "version": "0.2.2.1",
   "targetAbi": "12.0.0.0",
   "owner": "turkeyloverz",
   "category": "General",
   "overview": "Experimental Sakura Tea theme for Jellyfin Web",
   "description": "Full Sakura Tea test theme, configurable hero sources, library card metadata and responsive episode browsing below native details.",
-  "changelog": "Personal one-click Hide 18+ filter for browsing cards, episode links and hero slides. Uses Jellyfin custom and official ratings, with episode and season fallback.",
+  "changelog": "The 18+ toggle glows when it hides the entire Not Safe library, including the library tile and unrated episodes. Click again to restore normal browsing.",
   "assemblies": [
     "Jellyfin.Plugin.SakuraTeaTest.dll"
   ]

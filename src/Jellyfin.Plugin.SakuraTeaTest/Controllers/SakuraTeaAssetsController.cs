@@ -13,25 +13,26 @@ public sealed class SakuraTeaAssetsController : ControllerBase
     [Authorize]
     [HttpGet("HomeArtwork")]
     public ActionResult GetHomeArtwork([FromQuery] string ids, [FromServices] ILibraryManager library,
-        [FromServices] IUserManager users, [FromServices] MediaBrowser.Model.Globalization.ILocalizationManager localization)
+        [FromServices] IUserManager users)
     {
         Response.Headers.CacheControl = "no-store";
         if (!Guid.TryParse(User.FindFirst("Jellyfin-UserId")?.Value, out var userId)
             || users.GetUserById(userId) is not { } user) return Unauthorized();
         var requested = ids.Split(',');
         if (requested.Length > 64) return BadRequest();
-        var restricted = new List<string>(); var allowed = new List<string>(); var adult = new List<string>();
+        var restricted = new List<string>(); var allowed = new List<string>(); var libraryTiles = new List<string>();
         foreach (var value in requested.Distinct(StringComparer.OrdinalIgnoreCase))
         {
             if (!Guid.TryParse(value, out var id)) continue;
             var item = library.GetItemById<BaseItem>(id, user);
             if (item is null || !item.IsVisible(user)) continue;
-            if (AgeRating.IsAdult(item, localization)) adult.Add(value);
-            if (item is not CollectionFolder && HomeArtwork.IsRestricted(library, item))
+            var inRestrictedLibrary = HomeArtwork.IsRestricted(library, item);
+            if (inRestrictedLibrary && item is CollectionFolder) libraryTiles.Add(value);
+            if (inRestrictedLibrary && item is not CollectionFolder)
                 restricted.Add(value);
             else allowed.Add(value);
         }
-        return Ok(new { restricted, allowed, adult });
+        return Ok(new { restricted, allowed, libraryTiles });
     }
 
     // Visual settings are readable by signed-in viewers, not just administrators.
@@ -57,5 +58,7 @@ public sealed class SakuraTeaAssetsController : ControllerBase
         return File(stream, asset.ContentType);
     }
 }
+
+
 
 

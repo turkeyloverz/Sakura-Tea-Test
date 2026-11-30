@@ -20,7 +20,7 @@ public static class FrontendAssets
         new("sakura-tea-appearance.css", "Theme"),
         new("sakura-tea-controls.css", "Theme"),
         new("sakura-tea-details.css", "Theme"),
-        new("age-filter.js", "Build"),
+        new("library-filter.js", "Build"),
         new("episodes.js", "Build"),
         new("card-facts.js", "Build"),
         new("sakura-tea-details.js", "Build"),
@@ -35,6 +35,7 @@ public static class FrontendAssets
         Ordered.Append(new Asset("sakura-tea-logo-flower.png", "Brand"))
             .ToDictionary(asset => asset.FileName, StringComparer.Ordinal);
 }
+
 
 
 

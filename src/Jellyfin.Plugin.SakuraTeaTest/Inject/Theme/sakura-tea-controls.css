@@ -45,14 +45,20 @@ html.sakura-tea-dark #sakuraTeaFloatingHeader #sakuraTeaOverflow { background: #
 #sakuraTeaFloatingHeader > .sakuraTeaBrandLogo { min-width: 44px; justify-content: center; }
 #sakuraTeaFloatingHeader .sakuraTeaOverflowToggle { flex-shrink: 0; }
 #sakuraTeaFloatingHeader .is-active { opacity:var(--st-active-opacity,1) }
-#sakuraAgeToggle {display:none}
-html.sakura-tea-browsing:not(.transparentDocument) #sakuraAgeToggle {
+#sakuraLibraryToggle {display:none}
+html.sakura-tea-browsing:not(.transparentDocument) #sakuraLibraryToggle {
     display:block;position:fixed;z-index:1000;inset-inline-end:max(1rem,env(safe-area-inset-right));
     bottom:max(1rem,env(safe-area-inset-bottom));padding:.6rem 1rem;min-height:44px;
     color:#fff1f6;background:#302331;border:1px solid #9b798b;border-radius:2rem;
     font:inherit;cursor:pointer;
 }
-#sakuraAgeToggle[aria-pressed="true"] {background:#643b52!important}
-#sakuraAgeToggle:focus-visible {outline:3px solid #ffc0d5;outline-offset:2px}
-html.sakura-hide-adult .card[data-id]:not([data-type="CollectionFolder" i]):not([data-sakura-age="show"]),
-html.sakura-hide-adult .episodeResults a[data-episode-id]:not([data-sakura-age="show"]) {display:none!important}
+html.sakura-tea-browsing:not(.transparentDocument) #sakuraLibraryToggle[aria-pressed="true"] {
+    background:#643b52;color:#fff;border-color:#ffc1d8;
+    box-shadow:0 0 0 1px #ffc1d8,0 0 12px 3px #ff8eb588;
+}
+#sakuraLibraryToggle:focus-visible {outline:3px solid #ffc0d5;outline-offset:2px}
+html.sakura-hide-library :is(.card[data-id], .listItem[data-id], .verticalSection[data-parentid]):not([data-sakura-library="show"]),
+html.sakura-hide-library .episodeResults a[data-episode-id]:not([data-sakura-library="show"]) {display:none!important}
+html.sakura-hide-library [data-item-id="sakura:not-safe"],
+html.sakura-hide-library [data-sakura-library-shortcut] {display:none!important}
+

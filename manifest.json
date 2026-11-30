@@ -8,6 +8,15 @@
     "description": "Full Sakura Tea test theme, configurable hero sources, library card metadata and responsive episode browsing below native details.",
     "versions": [
       {
+        "dependencies": [],
+        "checksum": "E9C00C5F89807891357E354C4172DB11",
+        "targetAbi": "12.0.0.0",
+        "version": "0.2.2.1",
+        "timestamp": "2026-11-30T11:34:03.6881263Z",
+        "changelog": "The 18+ toggle glows when it hides the entire Not Safe library, including the library tile and unrated episodes. Click again to restore normal browsing.",
+        "sourceUrl": "https://raw.githubusercontent.com/turkeyloverz/Sakura-Tea-Test/main/builds/SakuraTeaTest-0.2.2.1.zip"
+      },
+      {
         "version": "0.2.2.0",
         "sourceUrl": "https://raw.githubusercontent.com/turkeyloverz/Sakura-Tea-Test/main/builds/SakuraTeaTest-0.2.2.0.zip",
         "targetAbi": "12.0.0.0",

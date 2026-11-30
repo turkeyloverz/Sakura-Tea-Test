@@ -218,8 +218,7 @@
                 const batch=ids.slice(i,i+32);
                 const classification=await client.ajax({type:'GET',dataType:'json',url:client.getUrl('SakuraTeaTest/HomeArtwork',{ids:batch.join(',')})});
                 const allowed=new Set(classification.allowed || classification.Allowed || []);
-                const adult = new Set(classification.adult || classification.Adult || []);
-                result.push(...batch.filter(id=>allowed.has(id) && !(window.SakuraAgeFilter?.enabled && adult.has(id))).map(id=>candidates.get(id)));
+                result.push(...batch.filter(id=>allowed.has(id)).map(id=>candidates.get(id)));
             } catch { /* Skip unclassified artwork. */ }
         }
         return result.slice(0,limit);
@@ -668,6 +667,7 @@
         subtree: true
     });
 })();
+
 
 
 

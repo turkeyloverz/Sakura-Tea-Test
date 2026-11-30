@@ -5,7 +5,7 @@
     <RootNamespace>Jellyfin.Plugin.SakuraTeaTest</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.2.2.0</Version>
+    <Version>0.2.2.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,5 +28,6 @@
     <None Include="..\..\meta.json" Link="meta.json" CopyToOutputDirectory="Always" />
   </ItemGroup>
 </Project>
+
 
 
